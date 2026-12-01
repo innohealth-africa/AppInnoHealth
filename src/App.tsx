@@ -5,6 +5,7 @@ import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
 import ServicesPage from "./pages/ServicesPage";
 import PatientsPage from "./pages/PatientsPage";
+import DoctorsPage from "./pages/DoctorsPage";
 import NotFound from "./pages/NotFound";
 
 export default function App() {
@@ -16,7 +17,7 @@ export default function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/patients" element={<PatientsPage />} />
-          <Route path="/doctors" element={<ComingSoon crumb="For doctors" />} />
+          <Route path="/doctors" element={<DoctorsPage />} />
           <Route path="/blog" element={<ComingSoon crumb="Blog" />} />
           <Route path="/blog/:slug" element={<ComingSoon crumb="Blog" />} />
           <Route path="/contact" element={<ComingSoon crumb="Contact" />} />

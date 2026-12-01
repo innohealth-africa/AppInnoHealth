@@ -1,9 +1,22 @@
 import { useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, CheckCircle2, Loader2, MapPin, MessageCircle, Phone, Smartphone } from "lucide-react";
+import { MapPin, Phone, Smartphone } from "lucide-react";
 import { NG_STATES, isEmail, normaliseNgPhone, sendToFormspree, todayISO } from "../../lib/forms";
 import { SITE } from "../../lib/site";
-import { ChoiceGroup, Consent, EmergencyNotice, Field, FieldError, FormStep, inputCls } from "./Fields";
+import {
+  ChoiceGroup,
+  Consent,
+  EmergencyNotice,
+  Field,
+  FieldError,
+  FormStep,
+  PhoneField,
+  SendFailed,
+  SentNotice,
+  SubmitButton,
+  focusFirstError,
+  inputCls,
+} from "./Fields";
 
 const GENDERS = [
   { value: "Female", label: "Female" },
@@ -65,8 +78,18 @@ type Errors = Partial<Record<keyof Values, string>>;
 
 // Field order on screen, so we can jump to the first problem
 const ORDER: (keyof Values)[] = [
-  "full_name", "phone", "email", "age", "state", "gender", "appointment_type",
-  "consultation_type", "reason", "preferred_date", "accurate", "consent",
+  "full_name",
+  "phone",
+  "email",
+  "age",
+  "state",
+  "gender",
+  "appointment_type",
+  "consultation_type",
+  "reason",
+  "preferred_date",
+  "accurate",
+  "consent",
 ];
 
 function validate(v: Values): Errors {
@@ -103,13 +126,7 @@ export function PatientForm() {
     ev.preventDefault();
     const e = validate(v);
     setErrors(e);
-    const first = ORDER.find((k) => e[k]);
-    if (first) {
-      const el = formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`);
-      el?.closest("div,fieldset")?.scrollIntoView({ behavior: "smooth", block: "center" });
-      el?.focus({ preventScroll: true });
-      return;
-    }
+    if (focusFirstError(formRef.current, ORDER, e)) return;
     // Bots fill hidden fields; people don't.
     if (trap.current?.value) {
       setStatus("sent");
@@ -147,33 +164,14 @@ export function PatientForm() {
 
   if (status === "sent") {
     return (
-      <div role="status" className="flex flex-col items-start gap-4 py-6">
-        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-mint-soft">
-          <CheckCircle2 size={30} className="text-mint-ink" aria-hidden="true" />
-        </span>
-        <h3 className="m-0 font-display text-2xl font-bold text-navy">Request received. Thank you.</h3>
-        <p className="m-0 text-[15px] leading-[1.65] text-charcoal">
-          Someone from our team will call, WhatsApp or email you to confirm the details and connect you with a health
-          professional. If anything is urgent, go to the nearest hospital or call 112.
-        </p>
-        <div className="flex flex-wrap gap-2.5">
-          <a
-            href={SITE.whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-12 items-center gap-2 rounded-full bg-navy px-5 text-sm font-semibold text-white hover:bg-steel"
-          >
-            <MessageCircle size={18} className="text-mint" aria-hidden="true" /> Chat on WhatsApp
-          </a>
-          <button
-            type="button"
-            onClick={() => setStatus("idle")}
-            className="inline-flex h-12 items-center rounded-full border-[1.5px] border-frost px-5 text-sm font-semibold text-navy hover:border-navy"
-          >
-            Send another request
-          </button>
-        </div>
-      </div>
+      <SentNotice
+        title="Request received. Thank you."
+        onAgain={() => setStatus("idle")}
+        againLabel="Send another request"
+      >
+        Someone from our team will call, WhatsApp or email you to confirm the details and connect you with a health
+        professional. If anything is urgent, go to the nearest hospital or call 112.
+      </SentNotice>
     );
   }
 
@@ -182,7 +180,15 @@ export function PatientForm() {
       <EmergencyNotice />
 
       {/* Honeypot: hidden from people, tempting for spam bots */}
-      <input ref={trap} type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+      <input
+        ref={trap}
+        type="text"
+        name="_gotcha"
+        tabIndex={-1}
+        autoComplete="off"
+        className="hidden"
+        aria-hidden="true"
+      />
 
       <FormStep n={1}>ABOUT YOU</FormStep>
       <div className="flex flex-col gap-3.5">
@@ -200,29 +206,7 @@ export function PatientForm() {
               {...err("full_name")}
             />
           </Field>
-          <Field label="Phone number *" htmlFor="phone" error={errors.phone}>
-            <span
-              className={`flex h-[50px] overflow-hidden rounded-[14px] border bg-paper focus-within:border-sky focus-within:ring-2 focus-within:ring-care ${
-                errors.phone ? "border-[#c0392b]" : "border-field"
-              }`}
-            >
-              <span className="flex items-center border-r border-field bg-[#F1F5FF] px-3 text-sm font-medium text-steel">
-                +234
-              </span>
-              <input
-                id="phone"
-                name="phone"
-                type="tel"
-                inputMode="tel"
-                autoComplete="tel-national"
-                placeholder="801 234 5678"
-                value={v.phone}
-                onChange={(e) => set("phone", e.target.value)}
-                className="min-w-0 flex-1 border-0 bg-transparent px-3 text-[15px] text-navy placeholder:text-[#8a93b3] focus:outline-none"
-                {...err("phone")}
-              />
-            </span>
-          </Field>
+          <PhoneField id="phone" value={v.phone} onChange={(x) => set("phone", x)} error={errors.phone} />
         </div>
 
         <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-3 lg:gap-3">
@@ -394,35 +378,9 @@ export function PatientForm() {
         </Consent>
       </div>
 
-      {status === "failed" && (
-        <div role="alert" className="mb-4 rounded-2xl bg-[#FDECEA] px-4 py-3 text-[13px] leading-normal text-[#7a1c14]">
-          Sorry, your request didn't go through. Check your internet connection and try again, or reach us directly on{" "}
-          <a href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
-            WhatsApp
-          </a>{" "}
-          or{" "}
-          <a href={SITE.phoneHref} className="font-semibold underline">
-            {SITE.phoneDisplay}
-          </a>
-          .
-        </div>
-      )}
+      {status === "failed" && <SendFailed what="request" />}
 
-      <button
-        type="submit"
-        disabled={status === "sending"}
-        className="flex h-14 w-full items-center justify-center gap-2.5 rounded-full bg-navy text-[15.5px] font-semibold text-white transition-colors hover:bg-steel disabled:opacity-70"
-      >
-        {status === "sending" ? (
-          <>
-            <Loader2 size={18} className="animate-spin text-mint" aria-hidden="true" /> Sending…
-          </>
-        ) : (
-          <>
-            Send my request <ArrowRight size={18} strokeWidth={2.4} className="text-mint" aria-hidden="true" />
-          </>
-        )}
-      </button>
+      <SubmitButton sending={status === "sending"}>Send my request</SubmitButton>
       <p className="mt-3 text-center text-xs leading-normal text-muted">
         We'll contact you by phone or email to confirm.{" "}
         <a href={SITE.phoneHref} className="inline-flex items-center gap-1 font-medium text-navy">

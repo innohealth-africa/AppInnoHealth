@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, ArrowRight, CheckCircle2, Loader2, MessageCircle } from "lucide-react";
+import { SITE } from "../../lib/site";
 
 // Building blocks shared by the patient and professional forms.
 
@@ -77,13 +78,17 @@ export function ChoiceGroup<T extends string>({
   value: T | "";
   onChange: (v: T) => void;
   error?: string;
-  variant?: "pill" | "box";
+  variant?: "pill" | "box" | "grid";
 }) {
-  const box = variant === "box";
+  const box = variant !== "pill";
   return (
     <fieldset className="m-0 min-w-0 border-0 p-0" aria-describedby={error ? `${name}-err` : undefined}>
       <legend className="mb-2 p-0 text-[13px] font-medium text-navy">{legend}</legend>
-      <div className={box ? "flex gap-2" : "flex flex-wrap gap-2"}>
+      <div
+        className={
+          variant === "grid" ? "grid grid-cols-2 gap-2 lg:grid-cols-4" : box ? "flex gap-2" : "flex flex-wrap gap-2"
+        }
+      >
         {options.map((o) => {
           const on = value === o.value;
           return (
@@ -141,4 +146,133 @@ export function Consent({
       <FieldError id={`${name}-err`} msg={error} />
     </div>
   );
+}
+
+// Phone box with the fixed +234 prefix
+export function PhoneField({
+  id,
+  value,
+  onChange,
+  error,
+}: {
+  id: string;
+  value: string;
+  onChange: (v: string) => void;
+  error?: string;
+}) {
+  return (
+    <Field label="Phone number *" htmlFor={id} error={error}>
+      <span
+        className={`flex h-[50px] overflow-hidden rounded-[14px] border bg-paper focus-within:border-sky focus-within:ring-2 focus-within:ring-care ${
+          error ? "border-[#c0392b]" : "border-field"
+        }`}
+      >
+        <span className="flex items-center border-r border-field bg-[#F1F5FF] px-3 text-sm font-medium text-steel">
+          +234
+        </span>
+        <input
+          id={id}
+          name={id}
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel-national"
+          placeholder="801 234 5678"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? `${id}-err` : undefined}
+          className="min-w-0 flex-1 border-0 bg-transparent px-3 text-[15px] text-navy placeholder:text-[#8a93b3] focus:outline-none"
+        />
+      </span>
+    </Field>
+  );
+}
+
+export function SubmitButton({ sending, children }: { sending: boolean; children: ReactNode }) {
+  return (
+    <button
+      type="submit"
+      disabled={sending}
+      className="flex h-14 w-full items-center justify-center gap-2.5 rounded-full bg-navy text-[15.5px] font-semibold text-white transition-colors hover:bg-steel disabled:opacity-70"
+    >
+      {sending ? (
+        <>
+          <Loader2 size={18} className="animate-spin text-mint" aria-hidden="true" /> Sending…
+        </>
+      ) : (
+        <>
+          {children} <ArrowRight size={18} strokeWidth={2.4} className="text-mint" aria-hidden="true" />
+        </>
+      )}
+    </button>
+  );
+}
+
+export function SendFailed({ what }: { what: string }) {
+  return (
+    <div role="alert" className="mb-4 rounded-2xl bg-[#FDECEA] px-4 py-3 text-[13px] leading-normal text-[#7a1c14]">
+      Sorry, your {what} didn't go through. Check your internet connection and try again, or reach us directly on{" "}
+      <a href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
+        WhatsApp
+      </a>{" "}
+      or{" "}
+      <a href={SITE.phoneHref} className="font-semibold underline">
+        {SITE.phoneDisplay}
+      </a>
+      .
+    </div>
+  );
+}
+
+export function SentNotice({
+  title,
+  children,
+  onAgain,
+  againLabel,
+}: {
+  title: string;
+  children: ReactNode;
+  onAgain: () => void;
+  againLabel: string;
+}) {
+  return (
+    <div role="status" className="flex flex-col items-start gap-4 py-6">
+      <span className="flex h-14 w-14 items-center justify-center rounded-full bg-mint-soft">
+        <CheckCircle2 size={30} className="text-mint-ink" aria-hidden="true" />
+      </span>
+      <h3 className="m-0 font-display text-2xl font-bold text-navy">{title}</h3>
+      <p className="m-0 text-[15px] leading-[1.65] text-charcoal">{children}</p>
+      <div className="flex flex-wrap gap-2.5">
+        <a
+          href={SITE.whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex h-12 items-center gap-2 rounded-full bg-navy px-5 text-sm font-semibold text-white hover:bg-steel"
+        >
+          <MessageCircle size={18} className="text-mint" aria-hidden="true" /> Chat on WhatsApp
+        </a>
+        <button
+          type="button"
+          onClick={onAgain}
+          className="inline-flex h-12 items-center rounded-full border-[1.5px] border-frost px-5 text-sm font-semibold text-navy hover:border-navy"
+        >
+          {againLabel}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// Scrolls to and focuses the first field that has an error
+export function focusFirstError(
+  form: HTMLFormElement | null,
+  order: string[],
+  errors: Record<string, string | undefined>,
+) {
+  const first = order.find((k) => errors[k]);
+  if (!first || !form) return false;
+  const el = form.querySelector<HTMLElement>(`[name="${first}"]`);
+  el?.closest("div,fieldset")?.scrollIntoView({ behavior: "smooth", block: "center" });
+  el?.focus({ preventScroll: true });
+  return true;
 }
