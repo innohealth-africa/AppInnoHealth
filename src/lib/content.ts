@@ -162,3 +162,50 @@ export const POSTS: Post[] = [
 export function formatDate(iso: string) {
   return new Date(iso + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 }
+
+export const JOURNEY = [
+  {
+    when: "Early 2025",
+    title: "We became official",
+    text: "Incorporated with the Corporate Affairs Commission as a social enterprise (RC 8321942), based on Makarfi Road, Kaduna.",
+    dot: "bg-pulse",
+  },
+  {
+    when: "Our second base",
+    title: "Katsina expansion hub",
+    text: "A second office in Katsina keeps us close to the communities we serve.",
+    dot: "bg-pulse",
+  },
+  {
+    when: "Today",
+    title: "Building partnerships",
+    text: "Working alongside CcHub, 3MTT, Lumilab and Solina, and learning from industry leaders and advisors.",
+    dot: "bg-mint",
+  },
+  {
+    when: "What comes next",
+    title: "Care at national scale",
+    text: "Telemedicine covered by national health insurance, and a training platform for digital public health skills.",
+    dot: "bg-frost",
+  },
+];
+
+export const FOCUS = [
+  "Reducing maternal deaths",
+  "Improving child nutrition and survival",
+  "Training public health workers in technology and data",
+  "Telemedicine covered by national health insurance",
+  "Partnerships for sustainable, tech-led healthcare",
+];
+
+export const GOVERNANCE = [
+  { title: "Board of Directors (in formation)", text: "Will provide policy oversight, approve budgets and review our strategy." },
+  { title: "Independent annual audits", text: "An external auditor reviews our finances every year." },
+  { title: "Quarterly reviews", text: "Internal reviews and impact briefs every quarter." },
+  { title: "Public annual report", text: "Achievements, training, audited accounts and research, published online." },
+  {
+    title: "Code of conduct & safeguarding",
+    text: "Confidentiality, zero tolerance for corruption, and dignity for women, children and communities.",
+  },
+  { title: "Data protection", text: "Every digital platform follows Nigeria's data protection and ICT rules." },
+];
