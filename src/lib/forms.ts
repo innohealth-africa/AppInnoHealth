@@ -2,7 +2,7 @@
 
 // All forms post here. The address that receives the emails is set in the
 // Formspree dashboard (admin@innohealthafrica.org), not in this code.
-export const FORMSPREE_URL = "https://formspree.io/f/meegakzy";
+export const FORMSPREE_URL = "https://formspree.io/f/xjgbypoo";
 
 // The 36 states plus the FCT, in alphabetical order.
 export const NG_STATES = [

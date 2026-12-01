@@ -12,6 +12,6 @@
 
 ## Open items
 - Build pages: For Doctors, Blog, Contact, Privacy, Terms.
-- Send one real test request from the live preview and confirm it arrives at admin@innohealthafrica.org.
+- Send one real test request from the live preview and confirm it arrives at admin@innohealthafrica.org (form ID fixed to xjgbypoo on 2026-12-02; the old meegakzy form was not in our Formspree account).
 - Automatic health news feed (headline, summary and link to the source only).
 - Invite the team to the GitHub organization after the first preview round.
