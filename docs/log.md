@@ -8,9 +8,10 @@
 - Build step 2, Home page: hero, help grid, why we exist, services preview, goals, how we work and doctors card, team, partners (CcHub, 3MTT, Lumilab, Solina only), health stories. Added light web versions of team, partner and blog images, and `src/lib/content.ts` for shared text.
 - Build step 3, About page: opening with founding card, journey timeline, vision and mission, values, focus areas, governance, full team, partner call to action.
 - Build step 4, Services page: jump links, the five services, how a programme runs, who we work with. Links like /services#research now scroll to the right section. Smoke tested every live route at 360px, 768px and 1440px (no errors, no sideways scrolling, no broken images or links).
+- Build step 5, For Patients page: consultation form sent through Formspree with the old field names (state replaces country, optional town or LGA added), +234 phone check, 36 states plus FCT, emergency notice, clear error messages, success and failure messages with WhatsApp fallback, spam trap, FAQ. Formspree now sends to admin@innohealthafrica.org (set in the Formspree dashboard). Removed the old booking modal, old navbar and `public/book-appointment.html`; that address now redirects to /patients. Form tested with a mocked Formspree at 360px and 1440px (empty, invalid, valid and server failure).
 
 ## Open items
-- Build pages: Services, For Patients, For Doctors, Blog, Contact.
-- Point Formspree submissions to admin@innohealthafrica.org (check the Formspree account email).
+- Build pages: For Doctors, Blog, Contact, Privacy, Terms.
+- Send one real test request from the live preview and confirm it arrives at admin@innohealthafrica.org.
 - Automatic health news feed (headline, summary and link to the source only).
 - Invite the team to the GitHub organization after the first preview round.

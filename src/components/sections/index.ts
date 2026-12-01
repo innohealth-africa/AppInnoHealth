@@ -1,5 +1,4 @@
 // Export all section components for easy importing
-export { default as Navbar } from './Navbar';
 export { default as HeroSection } from './HeroSection';
 export { default as OurServices } from './OurServices';
 export { default as HowWeWork } from './HowWeWork';
