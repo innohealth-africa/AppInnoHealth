@@ -3,6 +3,7 @@ import { Layout } from "./components/layout/Layout";
 import ComingSoon from "./pages/ComingSoon";
 import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
+import ServicesPage from "./pages/ServicesPage";
 import NotFound from "./pages/NotFound";
 
 export default function App() {
@@ -12,7 +13,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
-          <Route path="/services" element={<ComingSoon crumb="Services" />} />
+          <Route path="/services" element={<ServicesPage />} />
           <Route path="/patients" element={<ComingSoon crumb="For patients" />} />
           <Route path="/doctors" element={<ComingSoon crumb="For doctors" />} />
           <Route path="/blog" element={<ComingSoon crumb="Blog" />} />

@@ -10,7 +10,14 @@ export function Layout() {
 
   // Start each new page at the top, unless the link points to a section
   useEffect(() => {
-    if (!hash) window.scrollTo({ top: 0 });
+    if (!hash) {
+      window.scrollTo({ top: 0 });
+      return;
+    }
+    const t = window.setTimeout(() => {
+      document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 60);
+    return () => window.clearTimeout(t);
   }, [pathname, hash]);
 
   return (
