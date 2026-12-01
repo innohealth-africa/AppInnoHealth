@@ -83,3 +83,140 @@
     display: none;
   }
 }
+
+/* Blog article text, rendered from the markdown files in public/blog */
+@layer components {
+  .article-body {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--color-steel);
+  }
+  .article-body > p {
+    margin: 0 0 18px;
+  }
+  .article-body > p:first-of-type::first-letter {
+    float: left;
+    margin: 6px 10px 0 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 52px;
+    line-height: 0.9;
+    color: var(--color-pulse);
+  }
+  .article-body h2 {
+    margin: 32px 0 14px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 21px;
+    line-height: 1.35;
+    color: var(--color-navy);
+  }
+  .article-body > h2:first-child {
+    margin-top: 0;
+  }
+  .article-body h3 {
+    margin: 24px 0 10px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--color-navy);
+  }
+  .article-body strong {
+    font-weight: 600;
+    color: var(--color-navy);
+  }
+  .article-body a {
+    color: var(--color-pulse);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .article-body ul {
+    margin: 0 0 26px;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .article-body ul > li {
+    position: relative;
+    padding-left: 20px;
+  }
+  .article-body ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: var(--color-mint);
+    box-shadow: 0 0 0 3px var(--color-mint-soft);
+  }
+  .article-body ol {
+    margin: 0 0 26px;
+    padding: 20px 18px 20px 40px;
+    border: 1.5px solid var(--color-navy);
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-navy);
+  }
+  .article-body ol > li::marker {
+    font-weight: 700;
+    color: var(--color-pulse);
+  }
+  .article-body blockquote {
+    margin: 0 0 18px;
+    padding: 22px 20px;
+    border-radius: 22px;
+    background: var(--color-navy);
+    color: #fff;
+  }
+  .article-body blockquote p {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  /* The last line of a quote is who said it */
+  .article-body blockquote p + p {
+    margin-top: 12px;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--color-care);
+  }
+
+  @media (min-width: 1024px) {
+    .article-body {
+      font-size: 18px;
+      line-height: 1.8;
+    }
+    .article-body > p:first-of-type::first-letter {
+      font-size: 68px;
+      line-height: 0.85;
+    }
+    .article-body h2 {
+      margin: 40px 0 16px;
+      font-size: 27px;
+      line-height: 1.3;
+    }
+    .article-body ol {
+      padding: 26px 28px 26px 48px;
+      font-size: 16.5px;
+    }
+    .article-body blockquote {
+      padding: 36px 40px;
+      border-radius: 28px;
+    }
+    .article-body blockquote p {
+      font-size: 25px;
+      line-height: 1.45;
+    }
+  }
+}

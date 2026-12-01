@@ -17,6 +17,8 @@ export const SITE = {
   ],
 } as const;
 
+export const DEFAULT_TITLE = "InnoHealth Africa | Healthcare. Simplified.";
+
 export const NAV_LINKS = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },

@@ -13,8 +13,10 @@
 ## 2026-12-02
 - Fixed the forms: the site was posting to an old Formspree form (meegakzy) that isn't in our account. Now uses our form xjgbypoo, whose email action sends to admin@innohealthafrica.org. Live test confirmed.
 - Build step 6, For Doctors page: navy opening with the steps card (desktop), why join, what we look for, sign-up steps, registration form (role picker, state and city, licence number, bio) sent to the same Formspree form with the old field names plus `role`. Shared form pieces (phone box, submit button, success and failure messages) moved into `components/forms/Fields.tsx`. Removed the old `DoctorRegistrationForm` and the unused countries list. Both forms tested at 360px and 1440px (empty, invalid, valid, server failure).
+- Build step 7, Blog: list page (editor's pick, most recent, topic tabs, live search, load more, topic tiles, popular tags, newsletter sign-up through Formspree) and article pages rendered from the markdown in `public/blog` (reading progress bar, drop cap, styled quotes and lists, "On this page" contents on desktop, share to WhatsApp, Facebook, LinkedIn or copy link, author card, related stories, consultation prompt). Topic and search live in the address, e.g. /blog?topic=Nutrition. The "From trusted health sources" section reads `public/news.json` and stays hidden while that file is empty (filled in step 9). Removed the old BlogList, BlogPost and FloatingBlogButton.
+- To add a new article: put the markdown in `public/blog`, the image in `public/images/blog`, and add an entry to POSTS in `src/lib/content.ts`.
 
 ## Open items
-- Build pages: Blog, Contact, Privacy, Terms (Terms should include the professional code of conduct linked from the doctors form).
+- Build pages: Contact, Privacy, Terms (Terms should include the professional code of conduct linked from the doctors form).
 - Automatic health news feed (headline, summary and link to the source only).
 - Invite the team to the GitHub organization after the first preview round.

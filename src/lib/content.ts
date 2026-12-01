@@ -85,7 +85,9 @@ export type Post = {
   readTime: string;
   author: string;
   image: string;
-  file: string;
+  file: string; // markdown in public/blog
+  tags: string[];
+  caption: string; // shown under the photo on the article page
   featured?: boolean;
 };
 
@@ -100,6 +102,8 @@ export const POSTS: Post[] = [
     author: "Mudi Murtala",
     image: "/images/blog/breastfeeding.webp",
     file: "/blog/importance-of-breastfeeding.md",
+    tags: ["Breastfeeding", "Newborn care", "Child nutrition", "Mothers"],
+    caption: "Exclusive breastfeeding is recommended for the first six months of life.",
     featured: true,
   },
   {
@@ -112,6 +116,8 @@ export const POSTS: Post[] = [
     author: "Mudi Murtala",
     image: "/images/blog/nutrition-african-children.webp",
     file: "/blog/nutrition-african-children.md",
+    tags: ["Child nutrition", "Local foods", "Families"],
+    caption: "Good food in the early years shapes growth, learning and immunity.",
   },
   {
     slug: "value-of-healthcare-workers",
@@ -123,6 +129,8 @@ export const POSTS: Post[] = [
     author: "Mudi Murtala",
     image: "/images/blog/value-of-healthcare-workers.webp",
     file: "/blog/value-of-healthcare-workers.md",
+    tags: ["Health workers", "Health systems"],
+    caption: "Health workers are the backbone of every health system.",
   },
   {
     slug: "mental-health-awareness",
@@ -134,6 +142,8 @@ export const POSTS: Post[] = [
     author: "Mudi Murtala",
     image: "/images/blog/mental-health-awareness.webp",
     file: "/blog/mental-health-awareness.md",
+    tags: ["Mental health", "Wellbeing"],
+    caption: "Mental health is part of everyday health.",
   },
   {
     slug: "importance-of-exercise",
@@ -145,6 +155,8 @@ export const POSTS: Post[] = [
     author: "Mudi Murtala",
     image: "/images/blog/importance-of-exercise.webp",
     file: "/blog/importance-of-exercise.md",
+    tags: ["Exercise", "Wellness"],
+    caption: "A little movement every day goes a long way.",
   },
   {
     slug: "welcome",
@@ -156,8 +168,26 @@ export const POSTS: Post[] = [
     author: "Mudi Murtala",
     image: "/images/blog/welcome.webp",
     file: "/blog/hello-world.md",
+    tags: ["InnoHealth", "Telemedicine"],
+    caption: "Making quality healthcare reachable for everyone.",
   },
 ];
+
+// Blog topics: the filter tabs, the topic tiles, and the category on each post all use these names
+export const BLOG_CATEGORIES = [
+  "Maternal health",
+  "Nutrition",
+  "Mental health",
+  "Wellness",
+  "Health workers",
+  "InnoHealth news",
+] as const;
+
+export const slugify = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 
 export function formatDate(iso: string) {
   return new Date(iso + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
