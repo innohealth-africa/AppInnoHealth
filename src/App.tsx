@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Layout } from "./components/layout/Layout";
 import ComingSoon from "./pages/ComingSoon";
+import HomePage from "./pages/HomePage";
 import NotFound from "./pages/NotFound";
 
 export default function App() {
@@ -8,7 +9,7 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route element={<Layout />}>
-          <Route path="/" element={<ComingSoon crumb="Home" />} />
+          <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<ComingSoon crumb="About" />} />
           <Route path="/services" element={<ComingSoon crumb="Services" />} />
           <Route path="/patients" element={<ComingSoon crumb="For patients" />} />
