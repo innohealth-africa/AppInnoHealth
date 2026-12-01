@@ -1,52 +1,26 @@
-import React from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { Sabilytics } from "./components/sections/Sabilytics";
-import {
-  Navbar,
-  HeroSection,
-  OurServices,
-  HowWeWork,
-  ImpactFocus,
-  GovernanceAccountability,
-  Partnerships,
-  Footer,
-  BlogList,
-  FloatingBlogButton,
-} from "./components/sections";
-
-function AppContent() {
-  return (
-    <>
-      <Sabilytics />
-      <FloatingBlogButton />
-      <div className="w-full pt-16">
-        <Navbar />
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <>
-                <HeroSection />
-                <OurServices />
-                <HowWeWork />
-                <ImpactFocus />
-                <GovernanceAccountability />
-                <Partnerships />
-              </>
-            }
-          />
-          <Route path="/blog" element={<BlogList />} />
-        </Routes>
-        <Footer />
-      </div>
-    </>
-  );
-}
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { Layout } from "./components/layout/Layout";
+import ComingSoon from "./pages/ComingSoon";
+import NotFound from "./pages/NotFound";
 
 export default function App() {
   return (
-    <Router>
-      <AppContent />
-    </Router>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<ComingSoon crumb="Home" />} />
+          <Route path="/about" element={<ComingSoon crumb="About" />} />
+          <Route path="/services" element={<ComingSoon crumb="Services" />} />
+          <Route path="/patients" element={<ComingSoon crumb="For patients" />} />
+          <Route path="/doctors" element={<ComingSoon crumb="For doctors" />} />
+          <Route path="/blog" element={<ComingSoon crumb="Blog" />} />
+          <Route path="/blog/:slug" element={<ComingSoon crumb="Blog" />} />
+          <Route path="/contact" element={<ComingSoon crumb="Contact" />} />
+          <Route path="/privacy" element={<ComingSoon crumb="Privacy policy" />} />
+          <Route path="/terms" element={<ComingSoon crumb="Terms" />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
