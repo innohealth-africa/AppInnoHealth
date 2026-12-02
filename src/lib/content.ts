@@ -61,7 +61,7 @@ export const GOALS = [
 export const TEAM = [
   { name: "Nasir Yusuf", role: "Co-Founder & CEO", img: "nasir-yusuf-ahmad" },
   { name: "Yusuf Hamisu", role: "Co-Founder & Senior Programme Officer", img: "yusuf-hamisu" },
-  { name: "Mudi Murtala", role: "Chief Technology Officer", img: "mudi-murtala-two" },
+  { name: "Mudi Murtala", role: "Chief Technology Officer", img: "mudi-murtala" },
   { name: "David Elibe", role: "Communications Manager", img: "david-elibe" },
   { name: "Maryam Muhammad", role: "Project Manager", img: "maryam-muhammad" },
   { name: "Alamin Ahmad", role: "Backend Engineer", img: "alamin-ahmad" },

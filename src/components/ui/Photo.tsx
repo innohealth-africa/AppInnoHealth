@@ -1,4 +1,4 @@
-// A photo with the soft navy overlay we use until real field photos arrive.
+// A photo with the soft navy overlay and film grain we use until real field photos arrive.
 export function Photo({
   src,
   alt,
@@ -24,6 +24,7 @@ export function Photo({
         style={{ objectPosition: position }}
       />
       <div aria-hidden="true" className="absolute inset-0" style={{ background: overlay }} />
+      <div aria-hidden="true" className="photo-grain" />
     </div>
   );
 }

@@ -71,9 +71,20 @@
       0 0 0 25px rgb(181 204 255 / 0.17);
   }
 
-  /* Softens AI generated photos until real field photos arrive */
+  /* Light finish on the stand-in photos (the files themselves are already colour graded) */
   .photo-soft {
-    filter: saturate(0.62) contrast(1.05) brightness(0.92);
+    filter: saturate(0.92) contrast(1.03);
+  }
+
+  /* Fine film grain laid over photos so they read like real camera shots */
+  .photo-grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("/images/grain.png");
+    background-size: 80px 80px;
+    mix-blend-mode: overlay;
+    opacity: 0.42;
   }
 
   .no-scrollbar {

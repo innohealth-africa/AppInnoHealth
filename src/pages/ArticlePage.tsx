@@ -6,7 +6,7 @@ import { DEFAULT_TITLE } from "../lib/site";
 import { POSTS, formatDate, slugify, type Post } from "../lib/content";
 import NotFound from "./NotFound";
 
-const AUTHOR_IMG = "/images/team-web/mudi-murtala-two.webp";
+const AUTHOR_IMG = "/images/team-web/mudi-murtala.webp";
 const AUTHOR_BIO = "Chief Technology Officer at InnoHealth, with a background in microbiology.";
 
 const QUESTION: Record<string, string> = {

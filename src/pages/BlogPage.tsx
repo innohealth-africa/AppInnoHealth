@@ -6,7 +6,7 @@ import { BLOG_CATEGORIES, POSTS, formatDate, type Post } from "../lib/content";
 import { NewsBand, NewsCard, useNews } from "../components/blog/NewsFeed";
 import { Newsletter } from "../components/blog/Newsletter";
 
-const AUTHOR_IMG = "/images/team-web/mudi-murtala-two.webp";
+const AUTHOR_IMG = "/images/team-web/mudi-murtala.webp";
 const PAGE = 6;
 
 const TOPICS = [
