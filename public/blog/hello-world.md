@@ -40,9 +40,9 @@ We invite you to be part of this journey:
 ---
 
 ## Contact Us
-- Email: admin@innohealth.tech
+- Email: admin@innohealthafrica.org
 - Phone: +2348145598212
-- Instagram: @innohealthafrica
+- Instagram: @innohealth_tech
 
 ---
 
