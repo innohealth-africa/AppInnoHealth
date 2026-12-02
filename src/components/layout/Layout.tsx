@@ -3,7 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import { Header } from "./Header";
 import { BottomNav } from "./BottomNav";
 import { Footer } from "./Footer";
-import { Sabilytics } from "../sections/Sabilytics";
+import { Sabilytics } from "./Sabilytics";
 
 export function Layout() {
   const { pathname, hash } = useLocation();

@@ -316,7 +316,7 @@ export function DoctorForm() {
             privacy policy
           </Link>{" "}
           and the InnoHealth{" "}
-          <Link to="/terms" target="_blank" className="font-medium text-pulse underline underline-offset-2">
+          <Link to="/terms#code-of-conduct" target="_blank" className="font-medium text-pulse underline underline-offset-2">
             code of conduct
           </Link>
           .

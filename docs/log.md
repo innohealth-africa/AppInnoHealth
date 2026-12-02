@@ -17,7 +17,10 @@
 - To add a new article: put the markdown in `public/blog`, the image in `public/images/blog`, and add an entry to POSTS in `src/lib/content.ts`.
 - Build step 8, Contact page: email, call and WhatsApp cards (email stays on one line at 360px), shortcuts to patients, doctors and partnership, message form with topics (General, Partnership, Funding & grants, Media & press, Careers) sent through Formspree with reply-to set to the sender, both offices with Open in Google Maps, Instagram and LinkedIn, emergency note. /contact?topic=Partnership#send-message opens the form with that topic picked.
 - Build step 9, automatic health news: `netlify/functions/news.mts` reads WHO, WHO Africa and Nigeria Health Watch RSS feeds and returns headlines with links only, cached by Netlify for 3 hours (no deploys needed). The blog section shows it on phone and desktop and hides itself when there's nothing. Removed the placeholder `public/news.json`. See docs/decisions/0002-health-news-feed.md.
+- Build step 10, final: Privacy policy and Terms of use pages (written for the Nigeria Data Protection Act 2023, with the code of conduct for health professionals at /terms#code-of-conduct, linked from the doctors form). Removed every old unused file (old section components, old ui pieces, ComingSoon page, unused images including the WHO, UNICEF and Gates logos, the stray root images folder), removed 44 unused packages, updated React Router to 7.18.7 (npm audit: 0 vulnerabilities), the article reader now loads only when an article is opened (main bundle 466 KB to 351 KB), rewrote README.md and updated AGENTS.md. Final test: 17 routes at 360, 768 and 1440px clean, plus every form, the blog, the news feed and the legal pages.
 
 ## Open items
-- Build pages: Privacy, Terms (Terms should include the professional code of conduct linked from the doctors form).
+- Founder to review the Privacy policy and Terms wording (ideally with a lawyer) before going live.
+- Team review of the preview, then merge `redesign` into `main` (one production deploy).
+- Formspree free plan allows 50 submissions a month for all forms together; upgrade if traffic grows.
 - Invite the team to the GitHub organization after the first preview round.
