@@ -2,11 +2,11 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
 // Health news from trusted public sources (WHO, UNICEF, NCDC and others).
-// The list lives in /news.json, which a scheduled job refreshes. Each item is
-// only a headline, a short summary and a link back to the publisher.
-// Until that file has items, this section stays hidden.
+// The list comes from netlify/functions/news.mts, which reads the publishers' RSS
+// feeds. Each item is only a headline, a date and a link back to the publisher.
+// If nothing comes back (for example on a local preview), this section stays hidden.
 
-export type NewsItem = { source: string; title: string; url: string; published: string; summary?: string };
+export type NewsItem = { source: string; title: string; url: string; published: string };
 
 function timeAgo(iso: string) {
   const mins = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
@@ -24,8 +24,8 @@ export function useNews() {
   const [items, setItems] = useState<NewsItem[]>([]);
   useEffect(() => {
     let alive = true;
-    fetch("/news.json", { headers: { Accept: "application/json" } })
-      .then((r) => (r.ok ? r.json() : null))
+    fetch("/.netlify/functions/news", { headers: { Accept: "application/json" } })
+      .then((r) => (r.ok && r.headers.get("content-type")?.includes("json") ? r.json() : null))
       .then((d) => {
         if (alive && d && Array.isArray(d.items)) setItems(d.items.filter((i: NewsItem) => i.title && i.url));
       })

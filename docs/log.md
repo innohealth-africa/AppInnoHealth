@@ -16,8 +16,8 @@
 - Build step 7, Blog: list page (editor's pick, most recent, topic tabs, live search, load more, topic tiles, popular tags, newsletter sign-up through Formspree) and article pages rendered from the markdown in `public/blog` (reading progress bar, drop cap, styled quotes and lists, "On this page" contents on desktop, share to WhatsApp, Facebook, LinkedIn or copy link, author card, related stories, consultation prompt). Topic and search live in the address, e.g. /blog?topic=Nutrition. The "From trusted health sources" section reads `public/news.json` and stays hidden while that file is empty (filled in step 9). Removed the old BlogList, BlogPost and FloatingBlogButton.
 - To add a new article: put the markdown in `public/blog`, the image in `public/images/blog`, and add an entry to POSTS in `src/lib/content.ts`.
 - Build step 8, Contact page: email, call and WhatsApp cards (email stays on one line at 360px), shortcuts to patients, doctors and partnership, message form with topics (General, Partnership, Funding & grants, Media & press, Careers) sent through Formspree with reply-to set to the sender, both offices with Open in Google Maps, Instagram and LinkedIn, emergency note. /contact?topic=Partnership#send-message opens the form with that topic picked.
+- Build step 9, automatic health news: `netlify/functions/news.mts` reads WHO, WHO Africa and Nigeria Health Watch RSS feeds and returns headlines with links only, cached by Netlify for 3 hours (no deploys needed). The blog section shows it on phone and desktop and hides itself when there's nothing. Removed the placeholder `public/news.json`. See docs/decisions/0002-health-news-feed.md.
 
 ## Open items
 - Build pages: Privacy, Terms (Terms should include the professional code of conduct linked from the doctors form).
-- Automatic health news feed (headline, summary and link to the source only).
 - Invite the team to the GitHub organization after the first preview round.
